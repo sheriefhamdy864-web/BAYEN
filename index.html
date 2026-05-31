@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة مبيعات وبرامج BAYEN الاستراتيجية 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: #020617; 
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 650px; 
+            margin: 0 auto; 
+            height: 350px; 
+        }
+        .glass-card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #6366f1;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .accent-border-indigo { border-right: 4px solid #6366f1; }
+        .accent-border-emerald { border-right: 4px solid #10b981; }
+        .accent-border-amber { border-right: 4px solid #f59e0b; }
+        
+        .funnel-step {
+            position: relative;
+            padding: 1.25rem;
+            background: #0f172a;
+            border-radius: 0.75rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid #1e293b;
+            transition: all 0.4s ease;
+        }
+        .funnel-step:hover {
+            background: #1e293b;
+            transform: scale(1.05);
+            border-color: #6366f1;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.5; }
+        }
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            animation: pulse-slow 12s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- 
+    Palette Selection: "Deep Midnight & Neon Accents"
+    Narrative Plan: High-impact introduction, strategic breakdown, visual metrics, and concluding with service programs as solutions.
+    Visual Choices: Bar charts for KPIs, structured CSS grids for flows, and glassmorphic cards for readability.
+    Confirmation: NO SVG, NO MERMAID JS used.
+-->
+
+<div class="bg-glow"></div>
+
+<nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-900 py-4 px-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="text-2xl font-black tracking-tighter text-indigo-500">BAYEN <span class="text-slate-500 font-light text-sm mr-2 tracking-normal">2026</span></div>
+        <div class="hidden md:flex gap-10 text-sm font-medium text-slate-400">
+            <a href="#vision" class="hover:text-indigo-400 transition-colors">الرؤية</a>
+            <a href="#structure" class="hover:text-indigo-400 transition-colors">الهيكل</a>
+            <a href="#funnel" class="hover:text-indigo-400 transition-colors">المسار</a>
+            <a href="#goals" class="hover:text-indigo-400 transition-colors">الأهداف</a>
+            <a href="#programs" class="text-indigo-400 font-bold border-b-2 border-indigo-500 pb-1">البرامج الاستراتيجية</a>
+        </div>
+    </div>
+</nav>
+
+<header class="relative py-32 px-6 overflow-hidden text-center">
+    <div class="max-w-4xl mx-auto reveal active">
+        <div class="inline-block px-5 py-2 mb-8 text-xs font-bold tracking-widest text-indigo-300 uppercase bg-indigo-500/10 rounded-full border border-indigo-500/30">
+            استراتيجية عام 2026
+        </div>
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight tracking-tight">استراتيجية مبيعات <span class="text-indigo-500">BAYEN</span></h1>
+        <p class="text-xl md:text-2xl text-slate-400 font-light max-w-3xl mx-auto leading-relaxed">تأسيس قسم مبيعات احترافي يرتكز على بيع النتائج والنمو المستدام في السوق السعودي والخليجي.</p>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 pb-32 space-y-40">
+
+    <section id="vision" class="max-w-5xl mx-auto reveal">
+        <div class="glass-card p-12 md:p-20 rounded-[3rem] text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl"></div>
+            <h2 class="text-3xl font-bold mb-10 text-white">الرؤية</h2>
+            <p class="text-2xl md:text-3xl text-slate-300 leading-relaxed italic font-light">
+                "بناء قسم مبيعات احترافي قادر على توليد فرص بيعية مستمرة وتحويلها إلى عملاء فعليين، بما يدعم نمو الشركة وتحقيق أهدافها التوسعية في السوق السعودي والخليجي."
+            </p>
+        </div>
+    </section>
+
+    <section id="structure" class="space-y-16 reveal">
+        <div class="text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">الهيكل التنظيمي المقترح</h2>
+            <div class="h-1.5 w-24 bg-indigo-600 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div class="glass-card p-10 rounded-3xl accent-border-indigo">
+                <h3 class="text-2xl font-bold text-indigo-400 mb-8">مدير المبيعات (Head of Sales)</h3>
+                <ul class="space-y-5 text-base text-slate-300">
+                    <li>• وضع الاستراتيجية البيعية.</li>
+                    <li>• بناء وتطوير الفريق.</li>
+                    <li>• متابعة الأداء والمؤشرات.</li>
+                    <li>• إدارة العمليات البيعية.</li>
+                    <li>• إغلاق الصفقات الاستراتيجية.</li>
+                    <li>• تطوير السكربتات وآليات العمل.</li>
+                </ul>
+            </div>
+            <div class="glass-card p-10 rounded-3xl accent-border-emerald">
+                <h3 class="text-2xl font-bold text-emerald-400 mb-8">3 موظفي تيلي سيلز</h3>
+                <ul class="space-y-5 text-base text-slate-300">
+                    <li>• جمع البيانات المستهدفة.</li>
+                    <li>• التواصل الأولي مع العملاء.</li>
+                    <li>• التأهيل المبدئي للعملاء.</li>
+                    <li>• حجز الاجتماعات.</li>
+                    <li>• متابعة العملاء المحتملين.</li>
+                    <li>• تحديث بيانات الـ CRM.</li>
+                </ul>
+            </div>
+            <div class="glass-card p-10 rounded-3xl accent-border-amber">
+                <h3 class="text-2xl font-bold text-amber-400 mb-8">Sales Consultant</h3>
+                <ul class="space-y-5 text-base text-slate-300">
+                    <li>• إدارة الاجتماعات البيعية.</li>
+                    <li>• تحليل احتياجات العميل.</li>
+                    <li>• تقديم الحلول المناسبة.</li>
+                    <li>• إعداد العروض التجارية.</li>
+                    <li>• التفاوض وإغلاق الصفقات.</li>
+                    <li>• تحقيق المستهدف البيعي.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="funnel" class="space-y-16 reveal">
+        <h2 class="text-4xl font-bold text-white text-center">مسار العمل (Sales Funnel)</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-9 gap-4">
+            <div class="funnel-step">1. جمع البيانات</div>
+            <div class="funnel-step">2. التواصل الأولي</div>
+            <div class="funnel-step">3. تأهيل العميل</div>
+            <div class="funnel-step">4. حجز الاجتماع</div>
+            <div class="funnel-step">5. الاجتماع البيعي</div>
+            <div class="funnel-step">6. العرض التجاري</div>
+            <div class="funnel-step">7. التفاوض</div>
+            <div class="funnel-step bg-indigo-500/20 border-indigo-500/50 text-indigo-300">8. التعاقد</div>
+            <div class="funnel-step bg-slate-800 border-slate-700">9. التسليم</div>
+        </div>
+    </section>
+
+    <section id="goals" class="space-y-16 reveal">
+        <h2 class="text-4xl font-bold text-white text-center">أهداف أول 90 يوم</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="glass-card p-10 rounded-3xl">
+                <h4 class="text-2xl font-bold text-indigo-400 mb-6">بناء البنية التحتية</h4>
+                <ul class="space-y-4 text-slate-300 text-sm leading-loose">
+                    <li>• إنشاء نظام CRM.</li>
+                    <li>• بناء قاعدة بيانات للمستهدفين.</li>
+                    <li>• إعداد السكربتات البيعية.</li>
+                    <li>• إعداد التقارير الدورية.</li>
+                </ul>
+            </div>
+            <div class="glass-card p-10 rounded-3xl">
+                <h4 class="text-2xl font-bold text-emerald-400 mb-6">أهداف التيلي سيلز</h4>
+                <ul class="space-y-4 text-slate-300 text-sm leading-loose">
+                    <li>• بناء قاعدة بيانات مستهدفة.</li>
+                    <li>• تحقيق معدل اجتماعات ثابت.</li>
+                    <li>• تحسين معدل الاستجابة.</li>
+                    <li>• تطوير الرسائل البيعية.</li>
+                </ul>
+            </div>
+            <div class="glass-card p-10 rounded-3xl">
+                <h4 class="text-2xl font-bold text-amber-400 mb-6">أهداف المبيعات</h4>
+                <ul class="space-y-4 text-slate-300 text-sm leading-loose">
+                    <li>• تحويل الاجتماعات لفرص.</li>
+                    <li>• رفع نسبة الإغلاق.</li>
+                    <li>• بناء أول مجموعة عملاء.</li>
+                    <li>• إنشاء أول قصص نجاح.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="kpis" class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center reveal">
+        <div class="space-y-8">
+            <h2 class="text-4xl font-bold text-white">مؤشرات الأداء (KPIs)</h2>
+            <div class="space-y-6">
+                <div class="p-6 bg-slate-900/80 rounded-2xl border-r-4 border-indigo-500">
+                    <div class="font-bold text-indigo-400 text-lg mb-2">التيلي سيلز</div>
+                    <p class="text-sm text-slate-400">الرسائل اليومية، الردود، الاجتماعات المحجوزة، ونسبة التحويل.</p>
+                </div>
+                <div class="p-6 bg-slate-900/80 rounded-2xl border-r-4 border-emerald-500">
+                    <div class="font-bold text-emerald-400 text-lg mb-2">المبيعات</div>
+                    <p class="text-sm text-slate-400">الاجتماعات المنفذة، العروض، العقود الموقعة، ونسبة الإغلاق.</p>
+                </div>
+                <div class="p-6 bg-slate-900/80 rounded-2xl border-r-4 border-amber-500">
+                    <div class="font-bold text-amber-400 text-lg mb-2">إدارة المبيعات</div>
+                    <p class="text-sm text-slate-400">الإيرادات، تكلفة الاستحواذ، النمو، والاحتفاظ بالعملاء.</p>
+                </div>
+            </div>
+        </div>
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <div class="chart-container">
+                <canvas id="kpiChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy" class="max-w-4xl mx-auto text-center space-y-12 reveal">
+        <div class="p-10 bg-indigo-500/5 rounded-[3rem] border border-indigo-500/10">
+            <h2 class="text-3xl font-bold text-white mb-8">الاستراتيجية البيعية: بيع النتائج</h2>
+            <p class="text-xl text-slate-400 leading-relaxed mb-10">
+                تتموضع BAYEN كـ <span class="text-indigo-400 font-bold">شريك نمو للأعمال (Growth Partner)</span>. نبتعد عن بيع الخدمات المجردة ونركز على:
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-6 py-3 bg-slate-900 rounded-full border border-indigo-500/20 text-indigo-300 font-bold">زيادة المبيعات</span>
+                <span class="px-6 py-3 bg-slate-900 rounded-full border border-indigo-500/20 text-indigo-300 font-bold">رفع الأرباح</span>
+                <span class="px-6 py-3 bg-slate-900 rounded-full border border-indigo-500/20 text-indigo-300 font-bold">تحسين أداء المتاجر</span>
+                <span class="px-6 py-3 bg-slate-900 rounded-full border border-indigo-500/20 text-indigo-300 font-bold">دعم التوسع</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="space-y-16 reveal">
+        <div class="text-center">
+            <h2 class="text-5xl font-black text-white mb-6">برامج BAYEN للنمو والتسويق الرقمي</h2>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto">حلول متكاملة تُقدم كبرامج شراكة استراتيجية تهدف إلى تحقيق الريادة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Program 1 -->
+            <div class="glass-card p-10 rounded-[3rem] border-t-4 border-indigo-500 flex flex-col">
+                <h3 class="text-2xl font-bold text-white mb-4">برنامج بيّن للانطلاق</h3>
+                <p class="text-slate-400 text-sm mb-8 leading-relaxed italic">للمتاجر والشركات الناشئة لبناء حضور رقمي احترافي.</p>
+                <div class="space-y-8 flex-grow">
+                    <div>
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase mb-4 tracking-tighter">يشمل البرنامج:</h4>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• إدارة حسابات التواصل الاجتماعي</li>
+                            <li>• إعداد الخطة الشهرية للمحتوى</li>
+                            <li>• تصميم ونشر المحتوى</li>
+                            <li>• إدارة وتحسين الحملات الإعلانية</li>
+                            <li>• تقرير أداء واجتماع شهري</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-500 uppercase mb-4 tracking-tighter">أهداف البرنامج:</h4>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• حضور رقمي احترافي</li>
+                            <li>• تعزيز الوعي بالعلامة</li>
+                            <li>• دعم النمو الأولي للنشاط</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program 2 -->
+            <div class="glass-card p-10 rounded-[3rem] border-t-4 border-emerald-500 flex flex-col">
+                <h3 class="text-2xl font-bold text-white mb-4">برنامج بيّن للنمو</h3>
+                <p class="text-slate-400 text-sm mb-8 leading-relaxed italic">لزيادة الزيارات المؤهلة وتحقيق نمو مستدام في المبيعات.</p>
+                <div class="space-y-8 flex-grow">
+                    <div>
+                        <h4 class="text-xs font-bold text-emerald-400 uppercase mb-4 tracking-tighter">يشمل البرنامج:</h4>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• إدارة الحملات الإعلانية</li>
+                            <li>• تحسين محركات البحث (SEO)</li>
+                            <li>• تحليل الكلمات المفتاحية</li>
+                            <li>• تحسين المحتوى والجوانب التقنية</li>
+                            <li>• اجتماعات متابعة دورية</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-500 uppercase mb-4 tracking-tighter">أهداف البرنامج:</h4>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• زيادة الظهور في نتائج البحث</li>
+                            <li>• استقطاب زيارات عالية الجودة</li>
+                            <li>• رفع معدلات التحويل والمبيعات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program 3 -->
+            <div class="glass-card p-10 rounded-[3rem] border-t-4 border-amber-500 flex flex-col">
+                <h3 class="text-2xl font-bold text-white mb-4">برنامج بيّن للريادة</h3>
+                <p class="text-slate-400 text-sm mb-8 leading-relaxed italic">الحل المتكامل للعلامات الطامحة للتوسع والريادة المطلقة.</p>
+                <div class="space-y-8 flex-grow">
+                    <div>
+                        <h4 class="text-xs font-bold text-amber-400 uppercase mb-4 tracking-tighter">يشمل البرنامج:</h4>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• استراتيجيات المحتوى والحملات</li>
+                            <li>• تحسين محركات البحث (SEO)</li>
+                            <li>• تحليل المنافسين والسوق العميق</li>
+                            <li>• تقارير تنفيذية واستراتيجية</li>
+                            <li>• استشارات تسويقية مستمرة</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-500 uppercase mb-4 tracking-tighter">أهداف البرنامج:</h4>
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• تعزيز قوة العلامة التجارية</li>
+                            <li>• زيادة الحصة السوقية</li>
+                            <li>• بناء منظومة متكاملة للريادة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-950 py-12 px-6 border-t border-slate-900 text-center">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="text-indigo-500 font-black text-2xl tracking-tighter">BAYEN GROWTH 2026</div>
+        <div class="text-slate-500 text-sm">استراتيجية المبيعات وبرامج النمو الاستراتيجي</div>
+    </div>
+</footer>
+
+<script>
+    const reveal = () => {
+        const reveals = document.querySelectorAll(".reveal");
+        reveals.forEach(el => {
+            const windowHeight = window.innerHeight;
+            const elementTop = el.getBoundingClientRect().top;
+            if (elementTop < windowHeight - 100) {
+                el.classList.add("active");
+            }
+        });
+    };
+    window.addEventListener("scroll", reveal);
+    window.addEventListener("load", reveal);
+
+    function wrapText(label) {
+        if (label.length <= 16) return label;
+        const words = label.split(' ');
+        let lines = [];
+        let currentLine = "";
+        words.forEach(word => {
+            if ((currentLine + word).length > 16) {
+                lines.push(currentLine.trim());
+                currentLine = word + " ";
+            } else {
+                currentLine += word + " ";
+            }
+        });
+        lines.push(currentLine.trim());
+        return lines;
+    }
+
+    const ctx = document.getElementById('kpiChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [
+                wrapText('الاجتماعات المحجوزة'), 
+                wrapText('العروض المرسلة'), 
+                wrapText('العقود الموقعة'), 
+                wrapText('المستهدف البيعي')
+            ],
+            datasets: [{
+                label: 'معدلات 2026 المستهدفة (%)',
+                data: [80, 60, 40, 95],
+                backgroundColor: ['#6366f1', '#10b981', '#f59e0b', '#334155'],
+                borderRadius: 8,
+                barThickness: 25
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            scales: {
+                x: { grid: { color: '#1e293b' }, ticks: { color: '#64748b' }, beginAtZero: true, max: 100 },
+                y: { grid: { display: false }, ticks: { color: '#f1f5f9', font: { family: 'Tajawal', weight: 'bold', size: 12 } } }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
